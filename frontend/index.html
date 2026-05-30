@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HermesDash — Cille ✌️</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Split layout -->
+    <div class="container">
+
+        <!-- LEFT: Chat panel -->
+        <div class="chat-panel">
+            <div class="chat-header">
+                <div class="agent-avatar">✌️</div>
+                <div>
+                    <div class="agent-name">Cille</div>
+                    <div class="agent-status" id="agentStatus">forbinder...</div>
+                </div>
+                <button class="icon-btn" id="btnClearChat" title="Ryd chat">🗑</button>
+            </div>
+
+            <div class="chat-messages" id="chatMessages">
+                <!-- Messages appear here -->
+            </div>
+
+            <div class="chat-input-area">
+                <div class="voice-bar" id="voiceBar">
+                    <div class="voice-indicator" id="voiceIndicator"></div>
+                    <span id="voiceText">Lytter...</span>
+                </div>
+                <div class="input-row">
+                    <button class="mic-btn" id="btnVoice" title="Hold for at tale">
+                        🎤
+                    </button>
+                    <input
+                        type="text"
+                        id="messageInput"
+                        placeholder="Skriv eller tryk 🎤 for at tale..."
+                        autocomplete="off"
+                    >
+                    <button class="send-btn" id="btnSend">→</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT: Dashboard -->
+        <div class="dash-panel">
+            <div class="dash-header">📊 Dashboard</div>
+
+            <!-- System stats -->
+            <div class="dash-section">
+                <div class="section-title">System</div>
+                <div class="stat-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">CPU</div>
+                        <div class="stat-value" id="cpuValue">--</div>
+                        <div class="stat-bar"><div class="stat-bar-fill" id="cpuBar"></div></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">RAM</div>
+                        <div class="stat-value" id="ramValue">--</div>
+                        <div class="stat-bar"><div class="stat-bar-fill" id="ramBar"></div></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Disk</div>
+                        <div class="stat-value" id="diskValue">--</div>
+                        <div class="stat-bar"><div class="stat-bar-fill" id="diskBar"></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Projects -->
+            <div class="dash-section">
+                <div class="section-title">Aktive Projekter</div>
+                <div id="projectList" class="item-list">Indlæser...</div>
+            </div>
+
+            <!-- Calendar -->
+            <div class="dash-section">
+                <div class="section-title">Kalender i dag</div>
+                <div id="calendarList" class="item-list">Indlæser...</div>
+            </div>
+
+            <!-- Quick actions -->
+            <div class="dash-section">
+                <div class="section-title">Genveje</div>
+                <div class="quick-actions">
+                    <button class="action-btn" onclick="sendQuick('Hvad siger min kalender?')">📅 Kalender</button>
+                    <button class="action-btn" onclick="sendQuick('Hvad er status på mine projekter?')">📋 Projekter</button>
+                    <button class="action-btn" onclick="sendQuick('Hvad er vejret i dag?')">🌤 Vejr</button>
+                    <button class="action-btn" onclick="sendQuick('Er der noget jeg skal vide?')">🔔 Update</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
